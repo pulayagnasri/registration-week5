@@ -1,0 +1,87 @@
+:root{
+  --bg:#fffefc;
+  --accent:#ff6f61;
+  --muted:#666;
+  --success:#2e7d32;
+  --error:#c62828;
+}
+
+*{box-sizing:border-box}
+body{
+  font-family: Inter, system-ui, sans-serif;
+  background:var(--bg);
+  color:#222;
+  margin:0;
+  padding:20px;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  min-height:100vh;
+}
+
+.container{
+  width:100%;
+  max-width:520px;
+  background:#ffffff;
+  padding:22px;
+  border-radius:10px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.06);
+}
+
+h1{text-align:center;margin-bottom:18px;color:var(--accent)}
+
+.form-group{margin-bottom:14px}
+label{display:block;margin-bottom:6px;font-weight:600}
+input{
+  width:100%;
+  padding:10px 12px;
+  border:1px solid #ddd;
+  border-radius:6px;
+  font-size:15px;
+  outline:none;
+  transition:box-shadow .15s, border-color .15s;
+}
+input:focus{box-shadow:0 0 0 3px rgba(255,111,97,0.08);border-color:var(--accent)}
+
+.msg{
+  display:block;
+  margin-top:6px;
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* valid/invalid visual cues */
+input.valid{border-color:var(--success); box-shadow:0 0 0 3px rgba(46,125,50,0.06)}
+input.invalid{border-color:var(--error); box-shadow:0 0 0 3px rgba(198,40,40,0.06)}
+.msg.error{color:var(--error)}
+.msg.success{color:var(--success)}
+
+/* submit button */
+button{
+  width:100%;
+  padding:12px 14px;
+  border:none;
+  background:var(--accent);
+  color:#fff;
+  font-weight:700;
+  cursor:pointer;
+  border-radius:8px;
+  margin-top:8px;
+  font-size:16px;
+}
+button:disabled{opacity:.6;cursor:not-allowed}
+
+/* result message */
+.result{
+  margin-top:12px;
+  padding:10px;
+  border-radius:8px;
+  font-weight:600;
+  text-align:center;
+}
+
+/* responsive */
+@media (max-width:460px){
+  .container{padding:16px}
+  h1{font-size:20px}
+}
